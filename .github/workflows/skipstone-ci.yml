@@ -157,6 +157,14 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      # Cache Gradle/Maven dependencies (notably Robolectric's large nativeruntime-dist-compat JAR)
+      # across runs so parallel Linux runners don't trigger HTTP 429 from repo.maven.apache.org.
+      - name: "Set up Gradle"
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+          add-job-summary: never
+
       - name: "Install Host Toolchain prerequisites"
         if: runner.os == 'Linux'
         run: |
